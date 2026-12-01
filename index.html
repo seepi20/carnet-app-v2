@@ -53,7 +53,7 @@ h1{margin:0;text-align:center;color:#163c68;font-size:26px;font-weight:700;margi
 #carnet .time{position:absolute;left:403px;top:239px;margin:0;font-size:23px;line-height:31px}
 #carnet .c-q{position:absolute;left:93px;top:217px;width:35px}
 #carnet .c-euro{position:absolute;left:259px;top:392px;width:82px}
-#carnet .rev{position:absolute;left:403px;top:408px;width:171px;height:auto;padding:0;background:none;border-radius:0}
+#carnet .rev{position:absolute;left:403px;top:408px;width:171px;height:auto;padding:0;background:none;border-radius:0;mix-blend-mode:multiply}
 #carnet .name{position:absolute;left:32px;top:493px;margin:0;font-size:30px;line-height:40px}
 #carnet .dat{position:absolute;left:32px;top:532px;margin:0;font-size:26px;line-height:37px}
 #carnet .est{z-index:2;position:absolute;left:420px;right:auto;top:636px;margin:0;width:149px;height:50px;padding:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:21px}
@@ -228,7 +228,7 @@ $("carnet").addEventListener("mouseup",e=>{if(mx!=null&&e.clientX-mx>120)show("m
   requestAnimationFrame(frame)}
  function layer(g,j0,j1,a,c){g.clearRect(0,0,W,H);g.imageSmoothingEnabled=true;g.globalCompositeOperation="source-over";g.globalAlpha=Math.max(0,Math.min(1,a));
   for(let j=j0;j<j1;j++)for(let i=0;i<NC;i++)g.drawImage(mask,X0+DX*i-CX,Y0+DY*j-CY,TW,TH);
-  g.globalAlpha=1;g.globalCompositeOperation="destination-in";const ia=g.createLinearGradient(0,0,W,0);ia.addColorStop(0,"rgba(0,0,0,.45)");ia.addColorStop(1,"rgba(0,0,0,1)");g.fillStyle=ia;g.fillRect(0,0,W,H);g.globalCompositeOperation="source-in";
+  if(g===cx){g.globalAlpha=1;g.globalCompositeOperation="destination-out";g.save();g.translate(410,650);g.scale(1.15,.8);const rg=g.createRadialGradient(0,0,0,0,0,240);rg.addColorStop(0,"rgba(0,0,0,.7)");rg.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=rg;g.fillRect(-300,-300,600,600);g.restore()}g.globalAlpha=1;g.globalCompositeOperation="destination-in";const ia=g.createLinearGradient(0,0,W,0);ia.addColorStop(0,"rgba(0,0,0,.45)");ia.addColorStop(1,"rgba(0,0,0,1)");g.fillStyle=ia;g.fillRect(0,0,W,H);g.globalCompositeOperation="source-in";
   const k=1080/(GA*GA+GB*GB),gr=g.createLinearGradient(0,0,GA*k,GB*k);for(let q=0;q<=36;q++)gr.addColorStop(q/36,"hsl("+((c+q*30)%360).toFixed(1)+",100%,50%)");
   g.fillStyle=gr;g.fillRect(0,0,W,H);g.globalCompositeOperation="source-over"}
  function draw(c){if(!mask)return;const nr=Math.ceil((H-Y0)/DY)+1;layer(cx,0,10,.15*actS*(off>0?1-Math.min(off/160,1)*.4:1),c);layer(cx2,10,nr,.42*actS,c)}
