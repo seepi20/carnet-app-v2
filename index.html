@@ -200,7 +200,7 @@ $("carnet").addEventListener("mouseup",e=>{if(mx!=null&&e.clientX-mx>120)show("m
 // marca de agua holografica (escudo + UNIVERSIDAD DE MALAGA) en reticula 5x7 con degradado de color; scroll elastico tipo iOS
 (function(){const cv=$("holo"),cx=cv.getContext("2d"),cv2=$("holo2"),cx2=cv2.getContext("2d"),pg=document.querySelector("#carnet .page"),car=$("carnet"),logo=document.querySelector("#carnet .c-logo");
  const SC=.244,TW=440*SC,TH=185*SC,CX=96*SC,CY=92*SC,X0=34.8,DX=129,Y0=147.7,DY=64.2,NC=5,NR=7,GA=.44,GB=.211;
- let actS=.35,W=600,H=1300,mask=null,raw=0,off=0,drag=false,ly=0,tilt=0,act=.35,hue=114,hueT=114,last=performance.now(),rel=0,pulse=1.5;
+ let actS=.25,W=600,H=1300,mask=null,raw=0,off=0,drag=false,ly=0,tilt=0,act=.25,hue=114,hueT=114,last=performance.now(),rel=0,pulse=1.5;
  function buildMask(){const w=Math.round(TW*2),h=Math.round(w*185/440),dpr=w/TW,c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");
   g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(logo,0,0,440,185,0,0,c.width,c.height);
   g.fillStyle="#fff";g.fillRect(0,0,197*c.width/440,c.height);
@@ -222,9 +222,9 @@ $("carnet").addEventListener("mouseup",e=>{if(mx!=null&&e.clientX-mx>120)show("m
    if(!drag){rel+=dt;if(rel>.07)raw*=Math.exp(-dt/.115);if(Math.abs(raw)<.05)raw=0}
    off=rb(raw);pg.style.setProperty("--off",off.toFixed(2)+"px");
    const v=Math.abs(off-o0)/Math.max(dt,.001);
-   act=Math.min(1,act+Math.min(v,3000)*dt*.0016);act=.3+(act-.3)*Math.exp(-dt/1.3);pulse-=dt;hueT-=20*dt;hue-=20*dt;if(pulse<=0){pulse=1.6+Math.random()*1.0;const j=110+Math.random()*100;hueT+=j;act=Math.min(1,act+.55)}
+   act=Math.min(1,act+Math.min(v,3000)*dt*.0016);act=.22+(act-.22)*Math.exp(-dt/1.3);pulse-=dt;hueT-=20*dt;hue-=20*dt;if(pulse<=0){pulse=1.6+Math.random()*1.0;const j=110+Math.random()*100;hueT+=j;act=Math.min(1,act+.55)}
    hueT+=(off-o0)*.12;hue+=(hueT-hue)*Math.min(1,dt*1.6);actS+=(act-actS)*Math.min(1,dt*3);
-   draw(hue+tilt*.8+(actS-.3)*20)}
+   draw(hue+tilt*.8+(actS-.22)*20)}
   requestAnimationFrame(frame)}
  function layer(g,j0,j1,a,c){g.clearRect(0,0,W,H);g.imageSmoothingEnabled=true;g.globalCompositeOperation="source-over";g.globalAlpha=Math.max(0,Math.min(1,a));
   for(let j=j0;j<j1;j++)for(let i=0;i<NC;i++)g.drawImage(mask,X0+DX*i-CX,Y0+DY*j-CY,TW,TH);
