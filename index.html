@@ -192,7 +192,7 @@ $("carnet").addEventListener("mouseup",e=>{if(mx!=null&&e.clientX-mx>120)show("m
   g.globalAlpha=1;g.globalCompositeOperation="destination-in";const ia=g.createLinearGradient(0,0,W,0);ia.addColorStop(0,"rgba(0,0,0,.45)");ia.addColorStop(1,"rgba(0,0,0,1)");g.fillStyle=ia;g.fillRect(0,0,W,H);g.globalCompositeOperation="source-in";
   const k=1080/(GA*GA+GB*GB),gr=g.createLinearGradient(0,0,GA*k,GB*k);for(let q=0;q<=36;q++)gr.addColorStop(q/36,"hsl("+((c+q*30)%360).toFixed(1)+",100%,50%)");
   g.fillStyle=gr;g.fillRect(0,0,W,H);g.globalCompositeOperation="source-over"}
- function draw(c){if(!mask)return;const nr=Math.ceil((H-Y0)/DY)+1;layer(cx,0,NR,.15*actS*(off>0?1-Math.min(off/160,1)*.4:1),c);layer(cx2,NR,nr,.42*actS,c)}
+ function draw(c){if(!mask)return;const nr=Math.ceil((H-Y0)/DY)+1;layer(cx,0,10,.15*actS*(off>0?1-Math.min(off/160,1)*.4:1),c);layer(cx2,10,nr,.42*actS,c)}
  const down=y=>{drag=true;ly=y;rel=0;act=Math.min(1,act+.5);hueT+=65};
  const move=y=>{const k=innerWidth/600;raw+=(y-ly)/k;ly=y};
  car.addEventListener("touchstart",e=>down(e.touches[0].clientY),{passive:true});
