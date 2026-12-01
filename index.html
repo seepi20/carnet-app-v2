@@ -76,13 +76,15 @@ h1{margin:0;text-align:center;color:#163c68;font-size:26px;font-weight:700;margi
 #rvp .rbar{position:absolute;left:0;right:0;top:164px;height:45px;background:#003466;color:#fff;font-size:26px;line-height:45px;padding-left:26px}
 #rvp #qr2{position:absolute;left:41px;top:250px;width:213px;height:213px;image-rendering:pixelated}
 #rvp #rEuro{position:absolute;left:271px;top:266px;width:242px}
-#hdr{position:absolute;left:0;top:0;width:600px;height:162px;background:#f7f7f7;border-bottom:9px solid #000;box-sizing:border-box;z-index:5;translate:none!important;font-family:inherit}
+#hdr{display:none;position:absolute;left:0;top:0;width:600px;height:162px;background:#f7f7f7;border-bottom:9px solid #000;box-sizing:border-box;z-index:5;translate:none!important;font-family:inherit}
 #hdr #hback{position:absolute;left:21px;top:102px;display:flex;align-items:center;gap:12px;color:#1c3a5e;font-size:26px;cursor:pointer}
 #hdr #htit{position:absolute;left:167px;top:102px;color:#1c3a5e;font-size:26px;white-space:nowrap}
 #hdr #hbtn{position:absolute;left:428px;top:91px;width:158px;height:50px;border:0;border-radius:30px;background:#e8f4fb;color:#3aa0d0;font:inherit;font-size:24px}
-#carnet .page>*:not(#hdr){margin-top:162px!important}
-#carnet .page>.footer{margin-top:0!important}
-#carnet .rev{display:none!important}
+#carnet.hd #hdr{display:block}
+#carnet.hd .page>*:not(#hdr){margin-top:162px!important}
+#carnet.hd .page>.footer{margin-top:0!important}
+#carnet.hd .rev{display:none!important}
+#carnet .c-q{cursor:pointer}
 /* prefs */
 #prefs{padding:20px;overflow:auto}
 #prefs{padding:0 0 20px}
@@ -180,9 +182,12 @@ document.querySelectorAll(".glitch").forEach(c=>{c.width=160;c.height=200;const 
  for(let i=0;i<260;i++){const w=4+Math.floor(rnd()*5)*4,h=4+Math.floor(rnd()*3)*3,x=Math.floor(rnd()*160/4)*4,y=Math.floor(rnd()*200/4)*4;
   g.globalAlpha=.35+rnd()*.6;g.fillStyle=cols[Math.floor(rnd()*cols.length)];g.fillRect(x,y,w,h)}});
 $("rEuro").src=document.querySelector("#carnet .c-euro").src;
-$("hbtn").onclick=()=>{const on=$("carnet").classList.toggle("rv");$("hbtn").innerHTML="&#8644; "+(on?"Anverso":"Reverso");fill()};
-$("hback").onclick=()=>{$("carnet").classList.remove("rv");$("hbtn").innerHTML="&#8644; Reverso";show("menu")};
-$("goCarnet").onclick=()=>{$("carnet").classList.remove("rv");$("hbtn").innerHTML="&#8644; Reverso";show("carnet")};
+const car0=$("carnet"),hset=()=>{$("hbtn").innerHTML="&#8644; "+(car0.classList.contains("rv")?"Anverso":"Reverso")};
+document.querySelector("#carnet .c-q").onclick=()=>{car0.classList.add("hd");hset()};
+document.querySelector("#carnet .rev").onclick=()=>{car0.classList.add("hd","rv");hset();fill()};
+$("hbtn").onclick=()=>{car0.classList.toggle("rv");hset();fill()};
+$("hback").onclick=()=>{car0.classList.remove("hd","rv");hset()};
+$("goCarnet").onclick=()=>{car0.classList.remove("hd","rv");hset();show("carnet")};
 $("goPrefs").onclick=()=>{["Name","Dni","Niu","Mail","Curso","Val"].forEach(k=>$("f"+k).value=d[k.toLowerCase()]);show("prefs")};
 $("save").onclick=()=>{["Name","Dni","Niu","Mail","Curso","Val"].forEach(k=>d[k.toLowerCase()]=$("f"+k).value);try{localStorage.setItem("carnet",JSON.stringify(d))}catch(e){}fill();show("menu")};
 $("back").onclick=()=>show("menu");
@@ -208,7 +213,7 @@ $("carnet").addEventListener("mouseup",e=>{if(mx!=null&&e.clientX-mx>120)show("m
   g.save();g.scale(dpr,dpr);const m=CX,q=CY,gl=g.createRadialGradient(m,q,0,m,q,22);gl.addColorStop(0,"rgba(255,255,255,.22)");gl.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gl;g.fillRect(m-24,q-24,48,48);
   g.save();g.shadowColor="rgba(255,255,255,.9)";g.shadowBlur=1;g.fillStyle="rgba(255,255,255,.5)";for(let s=0;s<2;s++)for(let k=0;k<22;k++)for(let o=0;o<2;o++){const t=k/21,ar=1.75-t*2.4,a=s?3.1416-ar:ar,rr=o?18.8:16.2,px=m+Math.cos(a)*rr,py=q+Math.sin(a)*rr,rot=Math.atan2(-Math.cos(ar),Math.sin(ar))*(s?-1:1)+(s?3.1416:0)+(o?-.55:.55)*(s?-1:1);g.beginPath();g.ellipse(px,py,2.4-.45*t,.8,rot,0,6.283);g.fill()}g.restore();
   const dg=g.createRadialGradient(m,q,0,m,q,11);dg.addColorStop(0,"rgba(255,255,255,.75)");dg.addColorStop(.8,"rgba(255,255,255,.8)");dg.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=dg;g.beginPath();g.arc(m,q,11,0,6.283);g.fill();g.restore();mask=c}
- function build(){H=(pg.clientHeight||1300)-162;cv.style.height=cv2.style.height=H+"px";const dpr=Math.min(devicePixelRatio||1,2);cv.width=cv2.width=W*dpr;cv.height=cv2.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);cx2.setTransform(dpr,0,0,dpr,0,0);if(logo.complete&&logo.naturalWidth)buildMask()}
+ function build(){H=(pg.clientHeight||1300)+162;cv.style.height=cv2.style.height=H+"px";const dpr=Math.min(devicePixelRatio||1,2);cv.width=cv2.width=W*dpr;cv.height=cv2.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);cx2.setTransform(dpr,0,0,dpr,0,0);if(logo.complete&&logo.naturalWidth)buildMask()}
  // goma elastica estilo iOS: desplazamiento = (1 - 1/(x*.55/dim + 1))*dim
  const rb=x=>{const s=x<0?-1:1,a=Math.abs(x);return s*(1-1/(a*.55/H+1))*H};
  function frame(t){const dt=Math.min(.05,(t-last)/1e3);last=t;
