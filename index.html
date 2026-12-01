@@ -62,14 +62,15 @@ h1{margin:0;text-align:center;color:#163c68;font-size:26px;font-weight:700;margi
 #holo2{position:absolute;left:0;top:0;width:600px;height:100%;pointer-events:none;mix-blend-mode:screen;z-index:1}
 #holo{position:absolute;left:0;top:0;width:600px;height:100%;pointer-events:none}
 
-#rvp{display:none;position:absolute;left:0;top:0;width:600px;height:100%;z-index:2;font-family:Arial,sans-serif}
+#rvp{display:none;position:absolute;left:0;top:0;width:600px;height:100%;z-index:2}
 #carnet.rv .page>:not(canvas):not(#rvp){display:none}
 #carnet.rv #rvp{display:block}
-#carnet.rv #qr{display:none}
-#rvp .rq{position:absolute;left:25px;top:62px;width:56px;height:56px;box-sizing:border-box;border:2px solid #cfe3f3;border-radius:4px;background:#2a8fd0;color:#fff;font-size:34px;font-weight:700;text-align:center;line-height:52px}
-#rvp .rcur{position:absolute;left:109px;top:14px;font-size:28px;font-weight:700;color:#163c68}
-#rvp .rnm{position:absolute;left:109px;top:55px;font-size:25px;color:#222}
-#rvp .rniu{position:absolute;left:109px;top:91px;font-size:24px;color:#8a8a8a}
+#carnet.rv #qr,#carnet.rv #holo,#carnet.rv #holo2{display:none}
+#rvp .rc{position:absolute;left:23px;top:52px;width:60px;height:60px;box-sizing:border-box;border:1px solid #eee;border-radius:50%}
+#rvp .rq{position:absolute;left:39px;top:68px;width:28px;height:28px;box-sizing:border-box;border:2px solid #cfe3f3;background:#2a8fd0;color:#fff;font-size:20px;font-weight:700;text-align:center;line-height:24px}
+#rvp .rcur{position:absolute;left:109px;top:12px;font-size:30px;font-weight:700;color:#163c68}
+#rvp .rnm{position:absolute;left:109px;top:51px;font-size:30px;color:#222}
+#rvp .rniu{position:absolute;left:109px;top:89px;font-size:23px;color:#8a8a8a}
 #rvp .rval{position:absolute;left:109px;top:122px;font-size:20px;font-weight:700;color:#8a8a8a;font-family:"Courier New",monospace}
 #rvp .rbk{position:absolute;left:430px;top:14px;border:0;border-radius:30px;background:#e8f4fb;color:#3aa0d0;font:inherit;font-size:20px;padding:12px 22px}
 #rvp .rbar{position:absolute;left:0;right:0;top:164px;height:45px;background:#003466;color:#fff;font-size:26px;line-height:45px;padding-left:26px}
@@ -122,7 +123,7 @@ h1{margin:0;text-align:center;color:#163c68;font-size:26px;font-weight:700;margi
   <div class="name" id="cName"></div>
   <div class="dat"><div id="cDni"></div><div id="cNiu"></div></div>
   <div class="est">Estudiante</div>
-  <div id="rvp"><div class="rq">?</div><div class="rcur" id="rCurso"></div><div class="rnm" id="rName"></div><div class="rniu" id="rNiu"></div><div class="rval" id="rVal"></div><button class="rbk" id="anv">&#8644; Anverso</button><div class="rbar">European Student Card</div><canvas id="qr2"></canvas><img id="rEuro" alt=""></div>
+  <div id="rvp"><div class="rc"></div><div class="rq">?</div><div class="rcur" id="rCurso"></div><div class="rnm" id="rName"></div><div class="rniu" id="rNiu"></div><div class="rval" id="rVal"></div><button class="rbk" id="anv">&#8644; Anverso</button><div class="rbar">European Student Card</div><canvas id="qr2"></canvas><img id="rEuro" alt=""></div>
   <div class="footer"></div><canvas id="holo2"></canvas>
  </div>
 </div>
@@ -149,7 +150,15 @@ function tick(){const n=new Date(),p=x=>String(x).padStart(2,"0");
  $("dt").textContent=p(n.getDate())+"/"+p(n.getMonth()+1)+"/"+n.getFullYear()}
 setInterval(tick,500);tick();
 // decorative QR (changes with seed d.qr)
-function drawQR(){["qr","qr2"].forEach(drawQ1)}function drawQ1(id){const c=$(id),x=c.getContext("2d"),N=25,S=10;c.width=c.height=N*S;x.fillStyle="#fff";x.fillRect(0,0,N*S,N*S);x.fillStyle="#000";
+function drawQR(){drawQ1("qr");drawBig()}
+function drawBig(){const c=$("qr2"),x=c.getContext("2d"),N=65,S=10;c.width=c.height=N*S;x.fillStyle="#fff";x.fillRect(0,0,N*S,N*S);x.fillStyle="#000";let r=((d.qr||7)*2654435761>>>0)||1;const rnd=()=>(r=(Math.imul(r,1103515245)+12345)&0x7fffffff)/0x7fffffff;const f=new Uint8Array(N*N);const set=(i,j,v)=>{if(i>=0&&j>=0&&i<N&&j<N){f[j*N+i]=1;if(v)x.fillRect(i*S,j*S,S,S)}};
+ for(const [a,b] of [[0,0],[N-7,0],[0,N-7]]){for(let j=-1;j<8;j++)for(let i=-1;i<8;i++){const u=i,v=j,e=u<0||v<0||u>6||v>6,o=u==0||v==0||u==6||v==6,c3=u>=2&&u<=4&&v>=2&&v<=4;set(a+i,b+j,!e&&(o||c3))}}
+ for(let i=8;i<N-8;i++){set(i,6,i%2==0);set(6,i,i%2==0)}
+ for(const [a,b] of [[6,32],[32,6],[32,32],[32,58],[58,32],[58,58]]){for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){if(f[(b+j)*N+a+i])continue;set(a+i,b+j,Math.max(Math.abs(i),Math.abs(j))!=1)}}
+ for(let i=0;i<9;i++){set(8,i,0);set(i,8,0);if(i<8){set(N-1-i,8,0);set(8,N-1-i,0)}}
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){if(f[j*N+i])continue;if(rnd()<.5)x.fillRect(i*S,j*S,S,S)}
+ for(let i=0;i<9;i++){if(rnd()<.5){x.fillRect(8*S,i*S,S,S)}if(rnd()<.5){x.fillRect(i*S,8*S,S,S)}}
+ x.fillStyle="#000";x.fillRect(8*S,(N-8)*S,S,S)}function drawQ1(id){const c=$(id),x=c.getContext("2d"),N=25,S=10;c.width=c.height=N*S;x.fillStyle="#fff";x.fillRect(0,0,N*S,N*S);x.fillStyle="#000";
  let r=(d.qr||7)>>>0;const rnd=()=>(r=(Math.imul(r,1103515245)+12345)&0x7fffffff)/0x7fffffff;
  const box=(a,b,w,h)=>x.fillRect(a*S,b*S,w*S,h*S);
  const fin=(a,b)=>{box(a,b,7,7);x.fillStyle="#fff";box(a+1,b+1,5,5);x.fillStyle="#000";box(a+2,b+2,3,3)};
